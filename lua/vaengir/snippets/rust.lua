@@ -158,6 +158,34 @@ return {
     )
   ),
 
+  s({ trig = "ptest", name = "Proptest", dscr = "Create a proptest", },
+    fmta(
+      [[
+        #[proptest]
+        fn <>(<>) {
+          <>
+        }
+      ]],
+      {
+        i(1, "name"),
+        i(2),
+        i(0, "todo!();"),
+      }
+    )
+  ),
+
+  s({ trig = "strat", name = "Strategy", dscr = "Create a strategy", },
+    fmta(
+      [[
+      #[strategy(<>)] <>
+      ]],
+      {
+        i(1),
+        i(0, "var_name"),
+      }
+    )
+  ),
+
   s({ trig = "main", name = "Main function", dscr = "Create the main function", },
     fmta(
       [[
