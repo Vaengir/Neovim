@@ -51,7 +51,7 @@ return {
       func = vim.ui.open,
     },
     callbacks = {
-      leave_note = function(client, note)
+      leave_note = function(note)
         vim.api.nvim_buf_call(note.bufnr or 0, function()
           vim.cmd "silent w"
         end)
