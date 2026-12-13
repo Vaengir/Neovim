@@ -36,10 +36,11 @@ local options = {
   undodir = os.getenv("HOME") .. "/.config/nvim/undodir",                                 -- allows undotree to have access to old undos
   diffopt = "internal,filler,closeoff,indent-heuristic,linematch:60,algorithm:histogram", -- configure diffview
   nrformats = "bin,hex,alpha,blank",                                                      -- allows binary, hex, letter incrementation based on preceding whitespace see :help nrformats
+  messagesopt = "hit-enter,history:500,progress:c,timeout:4000,maxheight:50",             -- hit-enter (unused by ui2), 500 history, progress in cmdline, 4s timeout, 50% max height
 }
 
-vim.g.markdown_recommended_style = 0   -- Disable default Markdown style
-vim.g.python_recommended_style = 0     -- Disable default python style
+vim.g.markdown_recommended_style = 0 -- Disable default Markdown style
+vim.g.python_recommended_style = 0   -- Disable default python style
 
 for k, v in pairs(options) do
   vim.opt[k] = v
@@ -58,24 +59,12 @@ vim.opt.listchars:append {
 }
 
 require("vim._core.ui2").enable({
-  enable = true, -- Whether to enable or disable the UI.
-  msg = {        -- Options related to the message module.
-    ---@type 'cmd'|'msg' Default message target, either in the cmdline or in a separate ephemeral message window.
-    ---@type string|table<string, 'cmd'|'msg'|'pager'> Default message target or table mapping |ui-messages| kinds and triggers to a target.
+  enable = true,
+  msg = {
     targets = "cmd",
-    cmd = {           -- Options related to messages in the cmdline window.
-      height = 0.5,   -- Maximum height while expanded for messages beyond 'cmdheight'.
-    },
-    dialog = {        -- Options related to dialog window.
-      height = 0.5,   -- Maximum height.
-    },
-    msg = {           -- Options related to msg window.
-      height = 0.5,   -- Maximum height.
-      timeout = 4000, -- Time a message is visible in the message window.
-    },
-    pager = {         -- Options related to message window.
-      height = 1,     -- Maximum height.
-    },
+    dialog  = { height = 0.5, },
+    msg     = { height = 0.5, },
+    pager   = { height = 0.999, },
   },
 })
 
