@@ -43,11 +43,12 @@ autocmd("FileType", {
   callback = function(ev)
     local winid = vim.fn.bufwinid(ev.buf)
     local height = math.floor(vim.o.lines / 3)
-    vim.api.nvim_win_set_height(winid, height)
+    vim.api.nvim_win_resize(winid, -1, height)
   end,
 })
 
 autocmd({ "InsertEnter", "CursorMovedI", }, {
+  group = augroup("ghost_text", {}),
   callback = function()
     if vim.api.nvim_get_mode().mode ~= "i" then
       return
@@ -70,7 +71,9 @@ autocmd({ "InsertEnter", "CursorMovedI", }, {
   end,
 })
 
+-- For [tatr](https://github.com/tsoding/tatr)
 autocmd("BufEnter", {
+  group = augroup("copy_tasks", {}),
   pattern = "*/tasks/*/*.md",
   callback = function(ev)
     vim.keymap.set("n", "<leader>ty", function()
@@ -78,6 +81,23 @@ autocmd("BufEnter", {
       vim.fn.setreg("+", huid)
       vim.notify("Copied " .. huid)
     end, { buffer = ev.buf, desc = "Copy task HUID", })
+  end,
+})
+
+-- For Outline Plugin
+vim.api.nvim_create_autocmd("BufEnter", {
+  group = augroup("outline_quit", {}),
+  callback = function()
+    if vim.bo.filetype ~= "Outline" then return end
+
+    local count = 0
+    for _, win in ipairs(vim.api.nvim_list_wins()) do
+      if vim.api.nvim_win_get_config(win).relative == "" then
+        count = count + 1
+      end
+    end
+
+    if count == 1 then vim.cmd("q") end
   end,
 })
 
